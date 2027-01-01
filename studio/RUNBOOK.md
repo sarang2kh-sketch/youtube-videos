@@ -24,7 +24,7 @@
 5. 길이: 3분 내외. 2:30~3:10으로 만들고, 넘으면 줄인다.
 6. 속도: 느리지 않게. 한 장면은 보통 1.5~4초, 6초를 넘기지 않는다. 같은 설명을 두 번 하지 않는다. 투표 시간은 2초 이하. 말이 빨라 발음이 흐려지면 문장을 쉽게 바꾼다.
 
-주 2편. 유튜브에는 항상 `private`로 올리고, 공개는 채널 주인이 한다.
+주 2편. 유튜브에는 점검을 통과한 영상만 `public`으로 바로 올린다(채널 주인이 2027-01-01에 허락). 점검을 통과하지 못하면 올리지 않고 알린다.
 
 ## 한 편 만드는 순서
 1. 지난 편 성적과 100만 뷰 영상을 분석하고, `episodes.json`과 겹치지 않는 새 콘셉트를 정한다. 새 그림과 장면은 render.py에 추가한다.
@@ -52,6 +52,6 @@ clue, weeks, phone, domino, chat, study, tips, box, intr의 card 그림은 1편 
 ## 메트리쿨
 - createScheduledPost, 시간대 Asia/Seoul. 유튜브가 연결된 브랜드를 getBrandSettings로 찾는다.
 - media: `https://raw.githubusercontent.com/<소유자>/youtube-videos/main/epNNN/video.mp4`, videoThumbnailUrl: 같은 폴더의 thumb.png
-- youtubeData: type video, privacy private, madeForKids false, category ENTERTAINMENT, isAiGeneratedContent false(사실적이지 않은 애니메이션), notifySubscribers는 넣지 않는다.
+- youtubeData: type video, privacy public, madeForKids false, category ENTERTAINMENT, isAiGeneratedContent false(사실적이지 않은 애니메이션), notifySubscribers는 넣지 않는다.
 - 설명: 소개, 챕터, "인물과 이야기는 가상", "내레이션과 목소리는 AI 음성"(목소리 모델의 사용 조건이라 절대 빼지 않는다. 실제 사람 목소리를 흉내 내지 않는다), 해시태그 3개. 댓글 질문 포함.
 - 같은 편을 두 번 예약하지 않는다. 먼저 getScheduledPosts와 episodes.json을 확인한다.
