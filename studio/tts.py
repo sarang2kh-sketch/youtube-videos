@@ -1,6 +1,6 @@
 import sys,json,re,numpy as np,soundfile as sf
 from concurrent.futures import ProcessPoolExecutor as P
-D=__import__('os').path.expanduser('~/.studio/st/'); SID=dict(N=6,S=1,J=8,D=9,H=3,B=7)
+D=__import__('os').path.expanduser('~/.studio/st/'); SID=dict(N=6,S=1,J=8,D=9,H=3,B=7,M=5,A=7,E=8,K=9,G=9)
 def parse():
     L=[];ch=None
     for l in open('script.txt'):
@@ -21,7 +21,12 @@ def gen(l):
         m=s.OfflineTtsSupertonicModelConfig(duration_predictor=D+'duration_predictor.int8.onnx',text_encoder=D+'text_encoder.int8.onnx',vector_estimator=D+'vector_estimator.int8.onnx',vocoder=D+'vocoder.int8.onnx',tts_json=D+'tts.json',unicode_indexer=D+'unicode_indexer.bin',voice_style=D+'voice.bin')
         _t=s.OfflineTts(s.OfflineTtsConfig(model=s.OfflineTtsModelConfig(supertonic=m,num_threads=1)))
     g=s.GenerationConfig(); g.sid=SID[l['who']]; g.speed=1.22 if l["who"]!="H" else 1.14; g.num_steps=10; g.extra={'lang':'ko'}
-    o=_t.generate(l['sp'],g); x=np.array(o.samples,dtype='f4'); k=np.where(np.abs(x)>.01)[0]; x=x[max(0,k[0]-1500):k[-1]+4000]
+    
+    for _ in range(6):   # 아주 짧은 대사는 가끔 무음으로 나온다: 다시 뽑기
+        o=_t.generate(l['sp'],g); x=np.array(o.samples,dtype='f4'); k=np.where(np.abs(x)>.01)[0]
+        if len(k): break
+    else: raise SystemExit('무음: '+l['sp'])
+    x=x[max(0,k[0]-1500):k[-1]+4000]
     r=np.sqrt(np.mean(x[np.abs(x)>.02]**2)); x=np.clip(x*.13/r,-.95,.95); sf.write(f"w/{l['i']:03}.wav",x,o.sample_rate); return len(x)/o.sample_rate
 if __name__=='__main__':
     __import__('os').makedirs('w',exist_ok=True); L=parse()

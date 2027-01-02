@@ -35,7 +35,7 @@ def coin(c,x,y,r=22,a=1):
     c.drawOval(skia.Rect.MakeXYWH(x-r,y-r*.55+r*.28,2*r,r*1.1),P('#a86f12',a)); c.drawOval(skia.Rect.MakeXYWH(x-r,y-r*.55,2*r,r*1.1),P(GOLD,a)); c.drawOval(skia.Rect.MakeXYWH(x-r*.62,y-r*.34,1.24*r,r*.68),P('#ffe08a',a,max(1.5,r*.1)))
 def person(c,k,x,y,s,mood='calm',talk=0,t=0,look=0):
     q=C[k]; c.save(); c.translate(x,y); c.scale(s,s); b=math.sin(t*1.9+ord(k))*3; i=ord(k)*.7
-    sh={'#ff8a70':'#e06a55','#f6bd3b':'#d99a1d','#6fa8ff':'#4d83d8','#7fe0b8':'#58bd95'}[q['c']]
+    sh={'#ff8a70':'#e06a55','#f6bd3b':'#d99a1d','#6fa8ff':'#4d83d8','#7fe0b8':'#58bd95','#f2f5fb':'#cdd5e4','#3f5fae':'#2f4a8c','#e28a34':'#b9701f','#58bd95':'#3f9c78'}.get(q['c'],q['c'])
     # back hair
     if k=='S': c.drawPath(path(('moveTo',-112,-180+b),('cubicTo',-150,-60,-140,40,-118,80),('lineTo',118,80),('cubicTo',140,40,150,-60,112,-180+b),('close',)),P(q['h']))
     if k=='H': rr(c,-118,-250+b,236,235,96,P(q['h']))
