@@ -22,8 +22,8 @@
   "folder": "ep003",
   "title": "비행 중 기장이 창밖으로 빨려 나갔다, 범인은 0.66mm",
   "culprit": "규격보다 가는 나사와 이중 확인 없음",
-  "status": "scheduled",
+  "status": "held",
   "concept": "사건 파일(실화)",
-  "scheduled": "2027-01-02T21:00+09:00"
+  "note": "2027-01-02 채널 컨셉 변경으로 공개 보류(Metricool 초안)"
  }
 ]
