@@ -1,6 +1,6 @@
 import sys,json,re,numpy as np,soundfile as sf
 from concurrent.futures import ProcessPoolExecutor as P
-D=__import__('os').path.expanduser('~/.studio/st/'); SID=dict(N=6,S=1,J=8,D=9,H=3)
+D=__import__('os').path.expanduser('~/.studio/st/'); SID=dict(N=6,S=1,J=8,D=9,H=3,B=7)
 def parse():
     L=[];ch=None
     for l in open('script.txt'):
