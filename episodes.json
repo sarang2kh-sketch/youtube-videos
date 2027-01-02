@@ -5,7 +5,16 @@
   "title": "치킨값 만 원 안 낸 범인은? 3초 만에 맞히면 명탐정 | MBTI 추리극",
   "culprit": "하은",
   "clue": "통에는 만 원짜리만 있는데 천 원짜리 열 장을 냈다고 말함",
-  "status": "published", "url": "https://www.youtube.com/watch?v=oIUxPaKwmRM", "published": "2027-01-01",
+  "status": "published",
+  "url": "https://www.youtube.com/watch?v=oIUxPaKwmRM",
+  "published": "2027-01-01",
   "concept": "추리극"
+ },
+ {
+  "ep": 2,
+  "folder": "ep002",
+  "title": "컵라면을 반으로 자르면 면이 공중에 떠 있습니다",
+  "status": "draft",
+  "concept": "숨은 이유(쇼츠)"
  }
 ]

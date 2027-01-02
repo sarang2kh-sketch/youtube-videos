@@ -12,7 +12,7 @@ hat=noi(.05,6000,14000)*np.exp(-T(.05)*80);snap=noi(.12,900,5000)*np.exp(-T(.12)
 FUN=[(48,(64,67,72)),(45,(64,69,72)),(50,(65,69,74)),(43,(62,67,71))];SNK=[(45,(60,64,69)),(44,(60,64,68)),(43,(59,64,67)),(40,(56,59,64))];SAD=[(41,(60,65,69)),(43,(59,62,67)),(45,(60,64,69)),(36,(55,60,64))]
 t=0;b=0
 while t<END:
-    l=next((x for x in L if x['e']>t),L[-1]);c=l['ch'][0];md='snk' if l['sc']=='intr' or 'rew' in l['a'] else 'sad' if l['a'].get('bgm')=='sad' else 'fun';B=60/(112 if md!='sad' else 84);root,ch=dict(fun=FUN,snk=SNK,sad=SAD)[md][(b//4)%4];q=b%4
+    l=next((x for x in L if x['e']>t),L[-1]);c=l['ch'][0];md='snk' if l['a'].get('bgm')=='snk' or l['sc']=='intr' or 'rew' in l['a'] else 'sad' if l['a'].get('bgm')=='sad' else 'fun';B=60/(112 if md!='sad' else 84);root,ch=dict(fun=FUN,snk=SNK,sad=SAD)[md][(b//4)%4];q=b%4
     if md=='sad': add(m,piz(ch[q%3],1.2),t,.7); q==0 and add(m,piz(root,1.2),t,.8)
     else:
         add(m,piz(root if q%2==0 else root+7,.5),t,1.0);[add(m,piz(n,.25),t+B*.5,.33) for n in ch];add(m,piz(ch[(b*2)%3]+12,.25),t+(B*.66 if md=='fun' else B*.75),.4 if md=='fun' else .2)
@@ -34,6 +34,9 @@ for l in L:
     if not p or p['sc']!=s: add(fx,wh,t-.12,.10)
     if 'pop' in a and 'fx' not in a: add(fx,boing,t+.2,.16)
     if 'tag' in a and l['who']=='N': add(fx,ding,t+.05,.12)
+    if 'hit' in a: add(fx,hit,t+float(a['hit']),.30)
+    if 'ding' in a: add(fx,ding,t+float(a['ding']),.16)
+    if 'pour' in a: add(fx,noi(l['d'],700,3500)*(.6+.4*np.sin(6.2832*9*T(l['d'])))*np.minimum(1,T(l['d'])/.2),t,.10)
     if s=='big': add(fx,hit,t+.03,.34)
     if s=='mb': add(fx,pop,t,.25)
     if s=='box' and int(a['n']): [add(fx,ding,t+.2+k*(.55 if 'rew' not in a else .1),.10) for k in range(int(a['n']))]
